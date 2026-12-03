@@ -1,0 +1,31 @@
+{
+ "name": "कौतुक — लाइव क्विज़",
+ "short_name": "कौतुक",
+ "description": "दोस्तों के साथ लाइव क्विज़ खेलें",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#2d1b8e",
+ "theme_color": "#2d1b8e",
+ "lang": "hi",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

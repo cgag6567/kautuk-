@@ -2,7 +2,9 @@
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>कौतुक — क्विज़ खेल</title>
-<link rel="stylesheet" href="style.css"><script src="sound.js"></script></head>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2d1b8e"><meta property="og:title" content="कौतुक क्विज़"><meta property="og:description" content="दोस्तों के साथ लाइव क्विज़ खेलें — PIN डालकर जुड़ें"><meta property="og:image" content="https://kautuk-quiz.site/icon-512.png"><meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="sound.js"></script></head>
 <body><main id="app"></main>
 <script>
 const $=s=>document.querySelector(s),app=$("#app"),KEY="quizp";
@@ -17,7 +19,7 @@ async function api(a,o,post){
   j._s=r.status;if(j.now)off=j.now-(t1+Date.now())/2;return j}
 function landing(){
   clearTimeout(timer);clearInterval(tick);
-  app.innerHTML=`<div class="ctr" style="padding-top:18px"><div style="font-size:3.5rem">🧠</div><h1>कौतुक</h1><p class="mut">दोस्तों के साथ लाइव क्विज़ खेलें</p></div>
+  app.innerHTML=`<div class="ctr" style="padding-top:18px"><img src="logo.png" alt="कौतुक" width="128" height="128" style="border-radius:28px;box-shadow:0 6px 18px rgba(0,0,0,.25)"><h1>कौतुक</h1><p class="mut">दोस्तों के साथ लाइव क्विज़ खेलें</p></div>
   <a href="host.html" style="display:block;text-align:center;text-decoration:none;background:var(--ac);color:#fff;border-radius:14px;padding:18px;font-weight:700;font-size:1.15rem;margin:14px 0">🖥 गेम होस्ट करें<br><small style="font-weight:400">बड़ी स्क्रीन पर प्रश्न दिखाएँ और PIN पाएँ</small></a>
   <button id="jn" style="width:100%;padding:18px;font-weight:700;font-size:1.15rem;border-radius:14px">📱 PIN डालकर खेलें<br><small class="mut" style="font-weight:400">होस्ट ने जो PIN दिया है वह डालें</small></button>`;
   document.getElementById("jn").onclick=()=>home("",true)}
@@ -78,4 +80,5 @@ async function send(i){
   const j=await api("answer",{pin:S.pin,pid:S.pid,qi:meta.i,c:i},true);
   if(j.e==="closed"){const e=$("#st");if(e)e.textContent="समय समाप्त — उत्तर दर्ज नहीं हुआ"}}
 if(S&&S.pid&&S.pin){poll()}else home();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
 </script></body></html>
